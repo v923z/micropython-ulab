@@ -206,7 +206,7 @@ mp_obj_t ndarray_binary_op(mp_binary_op_t , mp_obj_t , mp_obj_t );
 mp_obj_t ndarray_unary_op(mp_unary_op_t , mp_obj_t );
 
 size_t *ndarray_new_coords(uint8_t );
-void ndarray_rewind_array(uint8_t , uint8_t *, size_t *, int32_t *, size_t *);
+uint8_t *ndarray_rewind_array(uint8_t , uint8_t *, size_t *, int32_t *, size_t *);
 
 // various ndarray methods
 #if NDARRAY_HAS_BYTESWAP
@@ -311,8 +311,8 @@ ndarray_obj_t *ndarray_from_mp_obj(mp_obj_t , uint8_t );
             (rarray) += (rstrides)[ULAB_MAX_DIMS - 1];\
             l++;\
         } while(l < (results)->shape[ULAB_MAX_DIMS - 1]);\
-        ndarray_rewind_array((results)->ndim, (larray), (results)->shape, (lstrides), lcoords);\
-        ndarray_rewind_array((results)->ndim, (rarray), (results)->shape, (rstrides), rcoords);\
+        (larray) = ndarray_rewind_array((results)->ndim, (larray), (results)->shape, (lstrides), lcoords);\
+        (rarray) = ndarray_rewind_array((results)->ndim, (rarray), (results)->shape, (rstrides), rcoords);\
     } while(0)
 
 #define INPLACE_LOOP(results, type_left, type_right, larray, rarray, rstrides, OPERATOR)\
@@ -326,8 +326,8 @@ ndarray_obj_t *ndarray_from_mp_obj(mp_obj_t , uint8_t );
             (rarray) += (rstrides)[ULAB_MAX_DIMS - 1];\
             l++;\
         } while(l < (results)->shape[ULAB_MAX_DIMS - 1]);\
-        ndarray_rewind_array((results)->ndim, (larray), (results)->shape, (results)->strides, lcoords);\
-        ndarray_rewind_array((results)->ndim, (rarray), (results)->shape, (rstrides), rcoords);\
+        (larray) = ndarray_rewind_array((results)->ndim, (larray), (results)->shape, (results)->strides, lcoords);\
+        (rarray) = ndarray_rewind_array((results)->ndim, (rarray), (results)->shape, (rstrides), rcoords);\
     } while(0)
 
 #define EQUALITY_LOOP(results, array, type_left, type_right, larray, lstrides, rarray, rstrides, OPERATOR)\
@@ -341,8 +341,8 @@ ndarray_obj_t *ndarray_from_mp_obj(mp_obj_t , uint8_t );
             (rarray) += (rstrides)[ULAB_MAX_DIMS - 1];\
             l++;\
         } while(l < (results)->shape[ULAB_MAX_DIMS - 1]);\
-        ndarray_rewind_array((results)->ndim, (larray), (results)->shape, (lstrides), lcoords);\
-        ndarray_rewind_array((results)->ndim, (rarray), (results)->shape, (rstrides), rcoords);\
+        (larray) = ndarray_rewind_array((results)->ndim, (larray), (results)->shape, (lstrides), lcoords);\
+        (rarray) = ndarray_rewind_array((results)->ndim, (rarray), (results)->shape, (rstrides), rcoords);\
     } while(0)
 
 #define POWER_LOOP(results, type_out, type_left, type_right, larray, lstrides, rarray, rstrides)\
@@ -357,8 +357,8 @@ ndarray_obj_t *ndarray_from_mp_obj(mp_obj_t , uint8_t );
             (rarray) += (rstrides)[ULAB_MAX_DIMS - 1];\
             l++;\
         } while(l < (results)->shape[ULAB_MAX_DIMS - 1]);\
-        ndarray_rewind_array((results)->ndim, (larray), (results)->shape, (lstrides), lcoords);\
-        ndarray_rewind_array((results)->ndim, (rarray), (results)->shape, (rstrides), rcoords);\
+        (larray) = ndarray_rewind_array((results)->ndim, (larray), (results)->shape, (lstrides), lcoords);\
+        (rarray) = ndarray_rewind_array((results)->ndim, (rarray), (results)->shape, (rstrides), rcoords);\
     } while(0)
 
 #else

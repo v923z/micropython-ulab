@@ -75,10 +75,12 @@ size_t *ndarray_new_coords(uint8_t ndim) {
     return coords;
 }
 
-void ndarray_rewind_array(uint8_t ndim, uint8_t *array, size_t *shape, int32_t *strides, size_t *coords) {
+uint8_t *ndarray_rewind_array(uint8_t ndim, uint8_t *array, size_t *shape, int32_t *strides, size_t *coords) {
     // resets the data pointer of a single array, whenever an axis is full
     // since we always iterate over the very last axis, we have to keep track of
     // the last ndim-2 axes only
+    // The new position of the data pointer is returned: the pointer is passed in by value,
+    // so the caller has to take it over, as in array = ndarray_rewind_array(ndim, array, ...)
     array -= shape[ULAB_MAX_DIMS - 1] * strides[ULAB_MAX_DIMS - 1];
     array += strides[ULAB_MAX_DIMS - 2];
     for(uint8_t i=1; i < ndim-1; i++) {
@@ -89,9 +91,10 @@ void ndarray_rewind_array(uint8_t ndim, uint8_t *array, size_t *shape, int32_t *
             coords[ULAB_MAX_DIMS - 1 - i] = 0;
             coords[ULAB_MAX_DIMS - 2 - i] += 1;
         } else { // coordinates can change only, if the last coordinate changes
-            return;
+            return array;
         }
     }
+    return array;
 }
 #endif
 
