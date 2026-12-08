@@ -103,7 +103,7 @@ typedef struct _vectorized_function_obj_t {
             (tarray) += (tstrides)[ULAB_MAX_DIMS - 1];\
             (sarray) += (source)->strides[ULAB_MAX_DIMS - 1];\
         }\
-        ndarray_rewind_array((source)->ndim, sarray, (source)->shape, (source)->strides, scoords);\
+        sarray = ndarray_rewind_array((source)->ndim, sarray, (source)->shape, (source)->strides, scoords);\
     }\
 })
 
@@ -223,7 +223,7 @@ typedef struct _vectorized_function_obj_t {
             (array)++;\
             (sarray) += (source)->strides[ULAB_MAX_DIMS - 1];\
         }\
-        ndarray_rewind_array((source)->ndim, sarray, (source)->shape, (source)->strides, scoords);\
+        sarray = ndarray_rewind_array((source)->ndim, sarray, (source)->shape, (source)->strides, scoords);\
     }\
 })
 
