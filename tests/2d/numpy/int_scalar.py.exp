@@ -1,0 +1,5 @@
+array([-1.0, -3.0517578125e-05, 0.0, 3.0517578125e-05, 0.999969482421875], dtype=float64)
+array([0.0, 32767.0, 32768.0, 32769.0, 65535.0], dtype=float64)
+array([False, False, False, False, False], dtype=bool)
+array([True, True, True, True, True], dtype=bool)
+array([-0.00390625, -3.0517578125e-05, 0.0, 3.0517578125e-05, 0.003875732421875], dtype=float64)
