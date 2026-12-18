@@ -114,3 +114,9 @@ element 1 in a: 2
 element 2 in a: 3
 element 3 in a: 4
 element 4 in a: 5
+array([False, False, False, True, True], dtype=bool)
+array([False, False, True, True, True], dtype=bool)
+array([False, False, True, True, True], dtype=bool)
+array([False, False, True, True, True], dtype=bool)
+array([False, False, True, True, True], dtype=bool)
+array([False, False, True, True, True], dtype=bool)
