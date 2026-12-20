@@ -37,6 +37,34 @@
     uint16 + int16 => float
 */
 
+#if NDARRAY_BINARY_USES_FUN_POINTER
+// Same dtype on both sides: a typed loop, so the common cases stay fast.
+#define SAME_DTYPE_COMPARE(OPERATOR)\
+    if(lhs->dtype == NDARRAY_UINT8) {\
+        EQUALITY_LOOP(results, array, uint8_t, uint8_t, larray, lstrides, rarray, rstrides, OPERATOR);\
+    } else if(lhs->dtype == NDARRAY_INT8) {\
+        EQUALITY_LOOP(results, array, int8_t, int8_t, larray, lstrides, rarray, rstrides, OPERATOR);\
+    } else if(lhs->dtype == NDARRAY_UINT16) {\
+        EQUALITY_LOOP(results, array, uint16_t, uint16_t, larray, lstrides, rarray, rstrides, OPERATOR);\
+    } else if(lhs->dtype == NDARRAY_INT16) {\
+        EQUALITY_LOOP(results, array, int16_t, int16_t, larray, lstrides, rarray, rstrides, OPERATOR);\
+    } else {\
+        EQUALITY_LOOP(results, array, mp_float_t, mp_float_t, larray, lstrides, rarray, rstrides, OPERATOR);\
+    }
+
+// Mixed dtypes: every integer dtype converts to mp_float_t exactly, so the result doesn't change.
+// Note that lvalue and rvalue are local variables in FUNC_POINTER_LOOP
+#define COMPARE(OPERATOR)\
+    if(lhs->dtype == rhs->dtype) {\
+        SAME_DTYPE_COMPARE(OPERATOR)\
+    } else {\
+        mp_float_t (*get_lhs)(void *) = ndarray_get_float_function(lhs->dtype);\
+        mp_float_t (*get_rhs)(void *) = ndarray_get_float_function(rhs->dtype);\
+        void (*set_result)(void *, mp_float_t ) = ndarray_set_float_function(NDARRAY_UINT8);\
+        FUNC_POINTER_LOOP(results, array, get_lhs, get_rhs, larray, lstrides, rarray, rstrides, lvalue OPERATOR rvalue);\
+    }
+#endif /* NDARRAY_BINARY_USES_FUN_POINTER */
+
 #if NDARRAY_HAS_BINARY_OP_EQUAL | NDARRAY_HAS_BINARY_OP_NOT_EQUAL
 mp_obj_t ndarray_binary_equality(ndarray_obj_t *lhs, ndarray_obj_t *rhs,
                                             uint8_t ndim, size_t *shape,  int32_t *lstrides, int32_t *rstrides, mp_binary_op_t op) {
@@ -53,6 +81,18 @@ mp_obj_t ndarray_binary_equality(ndarray_obj_t *lhs, ndarray_obj_t *rhs,
     uint8_t *larray = (uint8_t *)lhs->array;
     uint8_t *rarray = (uint8_t *)rhs->array;
 
+    #if NDARRAY_BINARY_USES_FUN_POINTER
+    #if NDARRAY_HAS_BINARY_OP_EQUAL
+    if(op == MP_BINARY_OP_EQUAL) {
+        COMPARE(==)
+    }
+    #endif
+    #if NDARRAY_HAS_BINARY_OP_NOT_EQUAL
+    if(op == MP_BINARY_OP_NOT_EQUAL) {
+        COMPARE(!=)
+    }
+    #endif
+    #else
     #if NDARRAY_HAS_BINARY_OP_EQUAL
     if(op == MP_BINARY_OP_EQUAL) {
         if(lhs->dtype == NDARRAY_UINT8) {
@@ -160,6 +200,7 @@ mp_obj_t ndarray_binary_equality(ndarray_obj_t *lhs, ndarray_obj_t *rhs,
         }
     }
     #endif /* NDARRAY_HAS_BINARY_OP_NOT_EQUAL */
+    #endif /* NDARRAY_BINARY_USES_FUN_POINTER */
 
     return MP_OBJ_FROM_PTR(results);
 }
@@ -440,6 +481,18 @@ mp_obj_t ndarray_binary_more(ndarray_obj_t *lhs, ndarray_obj_t *rhs,
     uint8_t *larray = (uint8_t *)lhs->array;
     uint8_t *rarray = (uint8_t *)rhs->array;
 
+    #if NDARRAY_BINARY_USES_FUN_POINTER
+    #if NDARRAY_HAS_BINARY_OP_MORE | NDARRAY_HAS_BINARY_OP_LESS
+    if(op == MP_BINARY_OP_MORE) {
+        COMPARE(>)
+    }
+    #endif
+    #if NDARRAY_HAS_BINARY_OP_MORE_EQUAL | NDARRAY_HAS_BINARY_OP_LESS_EQUAL
+    if(op == MP_BINARY_OP_MORE_EQUAL) {
+        COMPARE(>=)
+    }
+    #endif
+    #else
     #if NDARRAY_HAS_BINARY_OP_MORE | NDARRAY_HAS_BINARY_OP_LESS
     if(op == MP_BINARY_OP_MORE) {
         if(lhs->dtype == NDARRAY_UINT8) {
@@ -570,6 +623,7 @@ mp_obj_t ndarray_binary_more(ndarray_obj_t *lhs, ndarray_obj_t *rhs,
         }
     }
     #endif /* NDARRAY_HAS_BINARY_OP_MORE_EQUAL | NDARRAY_HAS_BINARY_OP_LESS_EQUAL */
+    #endif /* NDARRAY_BINARY_USES_FUN_POINTER */
 
     return MP_OBJ_FROM_PTR(results);
 }
