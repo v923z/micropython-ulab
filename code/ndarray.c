@@ -1511,8 +1511,10 @@ ndarray_obj_t *ndarray_from_mp_obj(mp_obj_t obj, uint8_t other_type) {
                 if((other_type == NDARRAY_INT8) || (other_type == NDARRAY_INT16)) {
                     if(ivalue < 128) {
                         dtype = NDARRAY_INT8;
-                    } else {
+                    } else if(ivalue < 32768) {
                         dtype = NDARRAY_INT16;
+                    } else {
+                        dtype = NDARRAY_UINT16;
                     }
                 } else { // other_type = 0 is also included here
                     if(ivalue < 256) {
