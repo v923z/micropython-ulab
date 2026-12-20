@@ -179,3 +179,12 @@ a = np.array([1, 2, 3, 4, 5], dtype=np.uint8)
 for i, _a in enumerate(a):
     print("element %d in a:"%i, _a)
 
+
+a = np.array([-32768, -1, 0, 1, 32767], dtype=np.int16)
+b = np.array([0.5, 0.5, -0.5, 0.5, 0.5], dtype=np.float)
+print(a > 0.5)
+print(a >= -0.5)
+print(a > b)
+print(a >= b)
+print(b < a)
+print(b <= a)
