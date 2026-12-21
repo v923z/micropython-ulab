@@ -19,3 +19,8 @@ for shift_value in shift_values:
         for dtype2 in dtypes:
             x2 = np.array(shift_value, dtype=dtype2)
             print(np.right_shift(x1, x2))
+
+# negative values keep their sign
+x1 = np.array([-32768, -2, 32767], dtype=np.int16)
+x2 = np.array([0, 1, 3], dtype=np.uint16)
+print(np.right_shift(x1, x2))
