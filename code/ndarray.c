@@ -1802,7 +1802,7 @@ mp_obj_t ndarray_unary_op(mp_unary_op_t op, mp_obj_t self_in) {
                     for(size_t i=0; i < self->len; i++, array++) {
                         if(*array < 0) *array = -(*array);
                     }
-                } else {
+                } else if(self->dtype == NDARRAY_FLOAT) {
                     mp_float_t *array = (mp_float_t *)ndarray->array;
                     for(size_t i=0; i < self->len; i++, array++) {
                         if(*array < 0) *array = -(*array);

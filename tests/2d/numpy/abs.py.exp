@@ -1,0 +1,6 @@
+array([1, 40000, 3, 50000, 5, 60000, 7, 65535], dtype=uint16)
+array([1, 2, 3, 200, 5, 6, 7, 255], dtype=uint8)
+array([True, False, True, True, False, True, True, True], dtype=bool)
+array([-128, 1, 0, 127], dtype=int8)
+array([-32768, 1, 0, 32767], dtype=int16)
+array([1.5, 0.0, 2.5], dtype=float64)
