@@ -269,10 +269,10 @@ mp_obj_t ndarray_inplace_divide(ndarray_obj_t *, ndarray_obj_t *, int32_t *);
 #define FLOOR_DIVIDE1(results, array, type_left, type_right, larray, lstrides, rarray, rstrides)\
 ({\
     size_t l = 0;\
-    int16_t num;\
-    int16_t denom = (int16_t)*((type_right *)(rarray));\
+    int32_t num, denom;\
     do {\
-        num = (int16_t)*((type_left *)(larray));\
+        num = *((type_left *)(larray));\
+        denom = *((type_right *)(rarray));\
         if(num >= 0) {\
             if(denom < 0) {\
                 num += -denom - 1;\
@@ -293,7 +293,7 @@ mp_obj_t ndarray_inplace_divide(ndarray_obj_t *, ndarray_obj_t *, int32_t *);
 ({\
     size_t l = 0;\
     do {\
-        *(array)++ = MICROPY_FLOAT_C_FUN(floor)(*((type_left *)(larray)) / *((type_right *)(rarray)));\
+        *(array)++ = MICROPY_FLOAT_C_FUN(floor)((mp_float_t)*((type_left *)(larray)) / (mp_float_t)*((type_right *)(rarray)));\
         (larray) += (lstrides)[ULAB_MAX_DIMS - 1];\
         (rarray) += (rstrides)[ULAB_MAX_DIMS - 1];\
         l++;\
